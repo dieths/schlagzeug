@@ -141,6 +141,7 @@ header{flex:none}
 .cell.lc.kcur{box-shadow:inset 0 0 0 2px var(--acc2)}
 .cell.lc.stk{height:28px}
 .lmore{height:auto;padding:6px 0 0 6px;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:700px){.lane{height:33px}.cell{height:28px}.cell.stk,.cell.dyn{height:24px}#nedBeats{margin-bottom:-2px}}
 .lanes{position:relative}
 .mblk{position:absolute;top:0;bottom:0;border-radius:8px;border:1px solid transparent;cursor:pointer;z-index:0}.mblk.act{background:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
 .multi .lane .cell,.multi .cnts .cn{z-index:1}
@@ -683,7 +684,7 @@ function beatSelHtml(m,K,b,style,cls,p,mi){const k=m.subs[b];const dm=mi==null?'
  if(p===undefined){const P=Array.isArray(k)?k.length:1;return `<select class="bsel" data-b="${b}"${dm} style="${style}">`+SUBS[K].map(q=>`<option value="${q}" ${P===1&&q===k?'selected':''}>${SUBS_SHORT[K][q]}</option>`).join('')+`<option value="h" ${P===2?'selected':''}>½ + ½</option><option value="t" ${P===3?'selected':''}>⅓ ⅓ ⅓</option></select>`;}
  return `<select class="bsel psel" data-b="${b}" data-p="${p}"${dm} style="${style}">`+PARTK[k.length].map(r=>`<option value="${r}" ${r===k[p]?'selected':''}>${partName(m,k.length,r)}</option>`).join('')+'</select>';}
 function nedPages(m,L,Zf,avail){
- if(opt.lupe===false)return null;const MIN=26,inf=getInfo(m),nb=m.subs.length,bst=beatStarts(m);
+ if(opt.lupe===false)return null;const MIN=22,inf=getInfo(m),nb=m.subs.length,bst=beatStarts(m);
  if(Math.min(...L.ws.map(w=>w*Zf-2))>=MIN||nb<2)return null;
  const chunk=k=>{const out=[];for(let b=0;b<nb;b+=k){const b1=Math.min(nb,b+k);const x0=L.bx+L.off[b]*L.f-4,x1=L.bx+(L.off[b1-1]+L.bw[b1-1])*L.f+6;
    const Z=Math.min(3.2,avail/(x1-x0)),a=bst[b],e=b1<nb?bst[b1]:inf.length;let mc=1e9;for(let i=a;i<e;i++)mc=Math.min(mc,L.ws[i]*Z-2);out.push({b0:b,b1,a,e,x0,Z,mc});}return out;};
@@ -755,25 +756,32 @@ function renderNoteEditor(){
  const lanes=laneList(list);
  lanes.forEach(x=>{h+=`<div class="lane"><span class="llab">${x.name}</span>`+cells((B,q,i)=>{if(B.rep)return '';const sv=B.m.notes[x.id][i];return `<div class="cell lc${q.b%2?' alt':''}${cellCls(x,sv)}${sv?'':' emp'}${x.head==='x'?' xh':''}" data-id="${x.id}" data-i="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${cellHtml(x,sv,B.m.orn[x.id][i],fxOf(B.m,x.id,i))}</div>`;})+`</div>`;});
  if(list)blocks.forEach(B=>{if(!B.rep)return;const pr=repPair(B.mi),src=pr.map(j=>srcIndex(ms,j)+1);h+=`<div class="repblk" style="left:${LW+B.off}px;width:${B.w}px;height:${lanes.length*38}px"><div class="big">%${pr.length===2?'²':''}</div><div class="muted">wie Takt ${src.join('–')}</div><button class="btn sm" data-repout="${B.mi}">Ausschreiben</button></div>`;});
- if(!opt.hideStick)h+=`<div class="lane"><span class="llab">Sticking</span>`+cells((B,q,i)=>B.rep?'':`<div class="cell lc stk" data-stk="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${['','R','L'][B.m.stick[i]]}</div>`)+`</div>`;
- if(!opt.hideDyn)h+=`<div class="lane"><span class="llab">Dynamik</span>`+cells((B,q,i)=>{const v=dynAt(B.m,i);return `<div class="cell lc dyn${v?' set':''}" data-dyn="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${esc(dynLab(v))}</div>`;})+`</div>`;
+ const near=blocks.flatMap(B=>[B.mi-1,B.mi,B.mi+1]).map(j=>ms[j]).filter(Boolean),roomy=innerHeight>=900;
+ const showSt=opt.stLane==='on'||(opt.stLane!=='off'&&(roomy||near.some(x=>x.stick&&x.stick.some(Boolean))));
+ const showDy=opt.dyLane==='on'||(opt.dyLane!=='off'&&(roomy||near.some(x=>x.dyn&&x.dyn.length)));NE.showSt=showSt;NE.showDy=showDy;
+ if(showSt)h+=`<div class="lane"><span class="llab">Sticking</span>`+cells((B,q,i)=>B.rep?'':`<div class="cell lc stk" data-stk="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${['','R','L'][B.m.stick[i]]}</div>`)+`</div>`;
+ if(showDy)h+=`<div class="lane"><span class="llab">Dynamik</span>`+cells((B,q,i)=>{const v=dynAt(B.m,i);return `<div class="cell lc dyn${v?' set':''}" data-dyn="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${esc(dynLab(v))}</div>`;})+`</div>`;
  h+=`</div>`;
- const chip=(id,on,l)=>`<button class="btn sm chip${on?' act':''}" id="${id}" aria-pressed="${on}">${on?'✓ ':''}${l}</button>`;
- const wide=avail>=680;
- h+=`<div class="lane lmore"><button class="btn sm" id="bCopyPrev" ${sel?'':'disabled'}>⧉ Takt wie vorher</button> <button class="btn sm" id="bLanes">${opt.allLanes?'Nur benutzte Instrumente':'＋ Alle Instrumente'}</button> ${chip('bTgSt',!opt.hideStick,'Sticking')} ${chip('bTgDy',!opt.hideDyn,'Dynamik')} ${wide?chip('bMulti',opt.multi!==false,'Mehrere Takte'):''} ${chip('bLupe',opt.lupe!==false,'🔍 Lupe')} ${NE.win?'':`<button class="btn sm" id="bEdN">${showN?'Noten hier ausblenden':'♪ Noten hier zeigen'}</button>`}</div></div>`;
+ h+=`<div class="lane lmore"><button class="btn sm" id="bCopyPrev" ${sel?'':'disabled'}>⧉ Takt wie vorher</button><button class="btn sm" id="bView">⋯ Ansicht</button></div></div>`;
  box.innerHTML=h;curCol='';
  const nin=box.querySelector('.nin');if(nin&&nin.scrollWidth<=box.clientWidth+2)box.classList.add('fit');
  if(NE.anim){nin.classList.add(NE.anim);NE.anim='';}
- $('#bLanes').onclick=()=>{opt.allLanes=!opt.allLanes;persist();renderNoteEditor();};
- $('#bTgSt').onclick=()=>{opt.hideStick=!opt.hideStick;persist();renderNoteEditor();};
- $('#bTgDy').onclick=()=>{opt.hideDyn=!opt.hideDyn;persist();renderNoteEditor();};
- if($('#bMulti'))$('#bMulti').onclick=()=>{opt.multi=opt.multi===false;persist();renderNoteEditor();};
- $('#bLupe').onclick=()=>{opt.lupe=opt.lupe===false;persist();renderNoteEditor();toast(opt.lupe!==false?'Lupe an: kleine Raster werden in Teilen gezeigt':'Lupe aus');};
+ $('#bView').onclick=()=>viewMenu(avail>=680,showN);
  $('#bCopyPrev').onclick=copyPrev;
- if($('#bEdN'))$('#bEdN').onclick=()=>{opt.edNotes=!showN;persist();renderNoteEditor();};
  box.querySelectorAll('svg[data-svmi]').forEach(sv=>sv.onclick=e=>{const mi=+sv.dataset.svmi,B=blocks.find(b=>b.mi===mi);const rc=sv.getBoundingClientRect();const x=(e.clientX-rc.left)/Z;let k=0,bd=1e9;B.L.xs.forEach((xx,q)=>{const d=Math.abs(xx-x);if(d<bd){bd=d;k=q;}});CUR.i=k;if(mi!==sel)selectMeasure(mi);else setCursor(k);});
  drawCursor();
 }
+/* Ansicht der Bearbeitung */
+function viewMenu(wide,showN){const sel3=(k,l,hint)=>{const v=opt[k]||'auto';return `<label class="fld"><span>${l}</span><select data-vm="${k}"><option value="auto"${v==='auto'?' selected':''}>Automatisch${hint}</option><option value="on"${v==='on'?' selected':''}>Immer zeigen</option><option value="off"${v==='off'?' selected':''}>Nie zeigen</option></select></label>`;};
+ const ck=(k,on,l)=>`<label class="chk" style="margin-top:8px"><input type="checkbox" data-vc="${k}"${on?' checked':''}> ${l}</label>`;
+ openModal(`<div class="row"><h2 style="flex:1;margin:0">Ansicht der Bearbeitung</h2><button class="btn" data-a="close">Fertig</button></div>
+ ${sel3('stLane','Sticking-Zeile',' (wenn benutzt)')}${sel3('dyLane','Dynamik-Zeile',' (wenn benutzt)')}
+ <p class="muted" style="margin:2px 0 6px">Dynamik und Sticking lassen sich auch per Gedrückthalten auf ein Feld setzen – die Zeile erscheint dann automatisch.</p>
+ ${ck('allLanes',!!opt.allLanes,'Alle Instrumente zeigen (sonst nur benutzte + Hi-Hat, Snare, Bassdrum)')}
+ ${ck('lupe',opt.lupe!==false,'Lupe: feine Raster in Teilen zeigen')}
+ ${wide?ck('multi',opt.multi!==false,'Mehrere Takte nebeneinander'):''}
+ ${ck('edNotes',showN,'Noten zusätzlich über den Spuren zeigen')}`);}
+$('#sheet').addEventListener('change',e=>{const t=e.target;if(t.dataset.vm){opt[t.dataset.vm]=t.value;}else if(t.dataset.vc){const k=t.dataset.vc;opt[k]=k==='lupe'||k==='multi'?(t.checked?true:false):t.checked;}else return;persist();renderNoteEditor();});
 /* Teil/Takt blättern (Lupe + Wischen) */
 function nedPage(d){const W=NE.win;if(NE.multi){const L=song.measures.length,c=NE.multi.length;const j=Math.max(0,Math.min(L-1,d>0?NE.multi[c-1]+1:NE.multi[0]-1));if(j===sel&&(j===0||j===L-1)){toast(d>0?'Letzter Takt':'Erster Takt');return;}NE.anim=d>0?'slideL':'slideR';CUR.i=0;selectMeasure(j);return;}
  if(W){const np=W.pg+d;if(np>=0&&np<W.n){NE.anim=d>0?'slideL':'slideR';CUR.i=W.pages[np].a;renderNoteEditor();return;}}
@@ -890,7 +898,7 @@ function commitTarget(t){const m=song.measures[sel];pushUndo();
  else{if(!applyTool(m,t.inst.id,t.i)){undoStack.pop();return;}const s=m.notes[t.inst.id][t.i];if(s&&!P.on)preview(t.inst.id,s,m.orn[t.inst.id][t.i]);}
  renderNotation();renderEditor();persist();}
 $('#ned').addEventListener('change',e=>gridChange(e));
-function renderAll(){fixRepeats();if(RS.on&&rHi()>=song.measures.length)RS.on=false;$('#name').value=song.name;$('#bpm').value=song.bpm;renderTools();renderInstSel();renderNotation();renderEditor();updRangeUI();}
+function renderAll(){fixRepeats();if(RS.on&&rHi()>=song.measures.length)RS.on=false;$('#name').value=song.name;$('#bpm').value=song.bpm;renderTools();renderInstSel();renderNotation();renderEditor();updRangeUI();requestAnimationFrame(()=>scrollScoreTo(sel,false));}
 let rafN=0;function refreshNotation(){cancelAnimationFrame(rafN);rafN=requestAnimationFrame(renderNotation);}
 
 function applyTool(m,id,i){const x=IMAP[id],a=m.notes[id],o=m.orn[id];const L=l=>x.st.indexOf(l);
@@ -929,7 +937,10 @@ function updRangeUI(){const n=rHi()-rLo()+1;$('#bRange').classList.toggle('on',R
  $('#bCut').disabled=song.measures.length-n<1;
  document.querySelectorAll('.mbg').forEach(r=>r.classList.toggle('sel',isSelM(+r.dataset.mi)));}
 function selectMeasure(i,fromPlay){if(!fromPlay&&RS.on&&!RS.picking){RS.on=false;setTimeout(updRangeUI);}sel=Math.max(0,Math.min(song.measures.length-1,i));
- document.querySelectorAll('.mbg').forEach(r=>r.classList.toggle('sel',isSelM(+r.dataset.mi)));renderEditor();if(!fromPlay)persist();}
+ document.querySelectorAll('.mbg').forEach(r=>r.classList.toggle('sel',isSelM(+r.dataset.mi)));renderEditor();if(!fromPlay){persist();scrollScoreTo(sel);}}
+function scrollScoreTo(mi,smooth){const card=$('#scoreCard'),L=layout&&layout[mi];if(!card||!L)return;const svg=$('#score').children[L.ri];if(!svg)return;
+ const cr=card.getBoundingClientRect(),sr=svg.getBoundingClientRect();
+ if(sr.top<cr.top+2||sr.bottom>cr.bottom-2){const y=card.scrollTop+(sr.top-cr.top)-Math.max(0,(cr.height-sr.height)/2);card.scrollTo({top:Math.max(0,y),behavior:smooth===false||Math.abs(y-card.scrollTop)>card.clientHeight*1.5?'auto':'smooth'});}}
 function ovOpen(id){$('#'+id).classList.add('open');}
 function ovClose(){document.querySelectorAll('.ovl.open').forEach(o=>o.classList.remove('open'));}
 const ovIsOpen=()=>!!document.querySelector('.ovl.open');

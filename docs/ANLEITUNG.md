@@ -28,7 +28,7 @@ Die App füllt immer genau den Bildschirm – nichts rutscht weg:
 | Bereich | Inhalt |
 |---|---|
 | **Kopfzeile** | Songname (antippen zum Umbenennen), Statuspunkt, **⇩ Export**, **📁 Songs**, **⚙** (Üben & Einstellungen) |
-| **Notenansicht** (oben) | Das ganze Stück. Scrollt in sich. Ein Tipp auf einen Takt wählt ihn aus. Oben rechts **− Auto +** für die Notengröße (am PC auch Strg + Mausrad). |
+| **Notenansicht** (oben) | Das ganze Stück. Scrollt in sich und folgt automatisch dem gewählten Takt. Ein Tipp auf einen Takt wählt ihn aus. Oben rechts **− Auto +** für die Notengröße (am PC auch Strg + Mausrad). |
 | **Bearbeitung** (fest darunter) | Takt-Navigation, Werkzeuge und die Instrument-Spuren des gewählten Takts. Mit **▾** einklappen, wenn du nur lesen oder üben willst. |
 | **Transportleiste** (unten) | ▶ Abspielen/Stopp, Tempo (−, Zahl, +), Tap, Klick an/aus, Drums an/aus |
 
@@ -132,16 +132,15 @@ Lange Noten gehen immer bis zum nächsten Schlag derselben Stimme (Hände bzw. F
 Unter dem Raster liegt für jedes Instrument eine eigene, große Zeile – genau unter den Zählzeiten (1 e + a …). In die **Snare-Zeile** tippen setzt immer eine Snare, eine Verwechslung ist ausgeschlossen. Das Ergebnis siehst du sofort oben im Notenbild.
 
 - Angezeigt werden Hi-Hat, Snare, Bassdrum und alle Instrumente, die im Takt (oder direkt davor/danach) vorkommen.
-- **＋ Alle Instrumente** blendet die übrigen Spuren (Crash, Ride, Toms, HH-Fuß) ein.
 - Die Zeile **Sticking** wechselt pro Tipp zwischen R, L und leer.
-- Die unterste Zeile **Dynamik** öffnet die Auswahl für Lautstärke und Gabeln (siehe 2.8).
-- **♪ Noten hier zeigen** blendet zusätzlich den vergrößerten Takt über den Spuren ein (auf großen Bildschirmen standardmäßig an, am Handy aus, weil der Takt oben schon zu sehen ist).
-- **✓ Sticking** und **✓ Dynamik** blenden diese beiden Zeilen ein oder aus, wenn du sie gerade nicht brauchst. Im Notenbild bleibt alles sichtbar.
+- Die Zeile **Dynamik** öffnet die Auswahl für Lautstärke und Gabeln (siehe 2.8).
+- Sticking- und Dynamik-Zeile erscheinen **automatisch**, sobald im Takt (oder direkt davor/danach) etwas davon steht – oder immer auf großen Bildschirmen. Am Handy sparen sie so Platz. Setzen lässt sich beides jederzeit über **Gedrückthalten** auf ein Feld.
+- **⋯ Ansicht** (unter den Spuren) stellt ein: Sticking- und Dynamik-Zeile (automatisch / immer / nie), alle Instrumente zeigen, Lupe, mehrere Takte nebeneinander (nur breite Bildschirme) und die Noten zusätzlich über den Spuren.
 - **⧉ Takt wie vorher** übernimmt den kompletten Inhalt des vorherigen Takts (Noten, Raster, Sticking) in den aktuellen. Typischer Ablauf: **＋** (neuer Takt) → **⧉ Takt wie vorher** → abwandeln. Beschriftung, Markierung, Tempo und Dynamik des aktuellen Takts bleiben erhalten.
 
-**Lupe für feine Raster:** Wären die Felder zu schmal zum sicheren Treffen (z. B. 16tel oder 32tel am Handy), zeigt die Bearbeitung den Takt automatisch in Teilen, etwa Schlag 1–2 und Schlag 3–4. Links oben steht, welcher Teil gerade zu sehen ist (z. B. **‹ 1/2 ›**); die Pfeile blättern. Auf Tablet und Rechner ist meist genug Platz, dann bleibt der Takt am Stück. **✓ 🔍 Lupe** schaltet das Verhalten ab bzw. wieder an.
+**Lupe für feine Raster:** Wären die Felder zu schmal zum sicheren Treffen (z. B. 16tel oder 32tel am Handy), zeigt die Bearbeitung den Takt automatisch in Teilen, etwa Schlag 1–2 und Schlag 3–4. Links oben steht, welcher Teil gerade zu sehen ist (z. B. **‹ 1/2 ›**); die Pfeile blättern. Auf Tablet und Rechner ist meist genug Platz, dann bleibt der Takt am Stück. Unter **⋯ Ansicht** lässt sich die Lupe abschalten.
 
-**Mehrere Takte nebeneinander (PC, Tablet quer):** Ist der Bildschirm breit genug, zeigt die Bearbeitung zwei bis vier Takte nebeneinander. Jeder Takt hat oben seine Nummer; der gerade gewählte ist farbig umrahmt. Ein Klick in ein Feld eines anderen Takts wählt diesen Takt und setzt die Note in einem Schritt. Am Ende des Ausschnitts blättert die Ansicht automatisch weiter. Faulenzer-Takte erscheinen als **%** mit dem Knopf **Ausschreiben**. **✓ Mehrere Takte** schaltet zurück auf einen Takt.
+**Mehrere Takte nebeneinander (PC, Tablet quer):** Ist der Bildschirm breit genug, zeigt die Bearbeitung zwei bis vier Takte nebeneinander. Jeder Takt hat oben seine Nummer; der gerade gewählte ist farbig umrahmt. Ein Klick in ein Feld eines anderen Takts wählt diesen Takt und setzt die Note in einem Schritt. Am Ende des Ausschnitts blättert die Ansicht automatisch weiter. Faulenzer-Takte erscheinen als **%** mit dem Knopf **Ausschreiben**. Unter **⋯ Ansicht** lässt sich das abschalten.
 
 **Mit der Maus (PC):**
 
