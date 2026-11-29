@@ -1487,10 +1487,10 @@ async function renderPages(){
  const PW=794,PH=1123,M=48,S=2.6;const CW=PW-2*M;const mt=song.meta||{};
  const sc=(mt.scale||100)/100;const rows=notationRows(CW/sc,'print',null,{numMode:mt.nums,perLine:mt.perLine,mmr:mt.mmr}).svgs;const imgs=await Promise.all(rows.map(r=>loadImg(r.svg)));
  const lg=mt.legend?legendSvg(CW):null;const lgImg=lg?await loadImg(lg.svg):null;
- const pages=[];let cv,ctx,y,pn=0;const bottom=PH-M-26;
+ const pages=[];let cv,ctx,y,pn=0,bottom=PH-M-26;
  const serif='Georgia,"Times New Roman",serif',sans='Helvetica,Arial,sans-serif';
  const newPage=()=>{cv=document.createElement('canvas');cv.width=Math.round(PW*S);cv.height=Math.round(PH*S);ctx=cv.getContext('2d');ctx.scale(S,S);
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.fillStyle='#000';pn++;y=M;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,PW,PH);ctx.fillStyle='#000';pn++;y=M;bottom=pn===1&&mt.copy?PH-58:PH-38;
   if(pn===1){
    ctx.textAlign='center';ctx.font=`bold 30px ${serif}`;ctx.fillText(song.name,PW/2,y+26);y+=34;
    if(mt.sub){ctx.font=`italic 16px ${serif}`;ctx.fillText(mt.sub,PW/2,y+14);y+=22;}
@@ -1505,7 +1505,12 @@ async function renderPages(){
   else{ctx.font=`italic 12px ${serif}`;ctx.textAlign='left';ctx.fillStyle='#555';ctx.fillText(song.name+(mt.comp?' – '+mt.comp:''),M,y+4);ctx.fillStyle='#000';y+=16;}
   pages.push(cv);};
  newPage();
- imgs.forEach((im,i)=>{const k=Math.min(1,CW/(rows[i].w*sc));const w=rows[i].w*sc*k,h=rows[i].h*sc*k;if(y+h>bottom)newPage();ctx.drawImage(im,M,y,w,h);y+=h+4*sc;});
+ // tatsächliche Höhe jeder Zeile (ohne leeren Rand unten/oben) – passt mehr Zeilen auf eine Seite
+ const ink=(im,r)=>{try{const c=document.createElement('canvas');c.width=Math.ceil(r.w);c.height=Math.ceil(r.h);const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
+   const d=x.getImageData(0,0,c.width,c.height).data,W=c.width;const rowHas=yy=>{for(let xx=0;xx<W;xx+=2)if(d[(yy*W+xx)*4+3]>10)return true;return false;};
+   let t=0,b=c.height-1;while(t<b&&!rowHas(t))t++;while(b>t&&!rowHas(b))b--;return {t:Math.max(0,t-3),b:Math.min(c.height,b+3)};}catch(e){return {t:0,b:r.h};}};
+ imgs.forEach((im,i)=>{const r=rows[i],k=Math.min(1,CW/(r.w*sc)),q=sc*k;const w=r.w*q,h=r.h*q;const e=ink(im,r);
+  const need=(e.b-e.t)*q;if(y+need>bottom)newPage();const y0=y-e.t*q;ctx.drawImage(im,M,y0,w,h);y=y0+e.b*q+12*sc;});
  if(mt.notes&&mt.notes.trim()){ctx.font=`13px ${serif}`;const lines=wrapText(ctx,mt.notes.trim(),CW);
   if(y+40>bottom)newPage();y+=10;ctx.font=`bold 13px ${serif}`;ctx.fillText('Spielhinweise',M,y+12);y+=20;ctx.font=`13px ${serif}`;
   lines.forEach(l=>{if(y+16>bottom){newPage();ctx.font=`13px ${serif}`;}ctx.fillText(l,M,y+12);y+=17;});}
@@ -1514,9 +1519,9 @@ async function renderPages(){
   if(i===0&&mt.copy){x.font=`11px ${serif}`;x.fillStyle='#333';x.textAlign='center';x.fillText(fillYear(mt.copy),PW/2,PH-38);}
   x.font=`10px ${sans}`;x.fillStyle='#999';x.textAlign='right';x.fillText(`${i+1} / ${pages.length}`,PW-M,PH-22);});
  return pages;}
-function estimatePages(){const mt=song.meta,PW=794,PH=1123,M=48,CW=PW-2*M,bottom=PH-M-26,sc=(mt.scale||100)/100;
+function estimatePages(){const mt=song.meta,PW=794,PH=1123,M=48,CW=PW-2*M,bottom=PH-38,sc=(mt.scale||100)/100;
  const rows=notationRows(CW/sc,'print',null,{numMode:mt.nums,perLine:mt.perLine,mmr:mt.mmr}).svgs;let pages=1,y=M+34+(mt.sub?22:0)+16+((mt.style?18:0)+18)+8;
- rows.forEach(r=>{const k=Math.min(1,CW/(r.w*sc));const h=r.h*sc*k;if(y+h>bottom){pages++;y=M+16;}y+=h+4*sc;});
+ rows.forEach(r=>{const k=Math.min(1,CW/(r.w*sc));const h=r.h*0.82*sc*k;if(y+h>bottom){pages++;y=M+16;}y+=h+12*sc;});
  if(mt.legend&&y+150>bottom)pages++;return {pages,rows:rows.length};}
 function updEstimate(){const e=$('#pdfEst');if(!e)return;const r=estimatePages();e.textContent=`${song.measures.length} Takte in ${r.rows} Zeilen → etwa ${r.pages} ${r.pages===1?'Seite':'Seiten'}`;}
 /* PDF-Voreinstellung: wird wie ein Ordner als eigener Eintrag synchronisiert */
