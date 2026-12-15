@@ -28,7 +28,7 @@ Die App füllt immer genau den Bildschirm – nichts rutscht weg:
 | Bereich | Inhalt |
 |---|---|
 | **Kopfzeile** | Songname (antippen zum Umbenennen), Statuspunkt, **⇩ Export**, **📁 Songs**, **⚙** (Üben & Einstellungen) |
-| **Notenansicht** (oben) | Das ganze Stück. Scrollt in sich und folgt automatisch dem gewählten Takt. Ein Tipp auf einen Takt wählt ihn aus. Oben rechts **− Auto +** für die Notengröße (am PC auch Strg + Mausrad). |
+| **Notenansicht** (oben) | Das ganze Stück. Scrollt in sich und folgt automatisch dem gewählten Takt. Ein Tipp auf einen Takt wählt ihn aus. Jede Zeile ist nur so hoch wie ihr Inhalt. In der Kopfzeile **− Auto +** für die Notengröße (am PC auch Strg + Mausrad; am Handy ausgeblendet). |
 | **Bearbeitung** (fest darunter) | Takt-Navigation, Werkzeuge und die Instrument-Spuren des gewählten Takts. Mit **▾** einklappen, wenn du nur lesen oder üben willst. |
 | **Transportleiste** (unten) | ▶ Abspielen/Stopp, Tempo (−, Zahl, +), Tap, Klick an/aus, Drums an/aus |
 
@@ -65,6 +65,8 @@ Unter **⚙ Takt → Taktart** Zähler (1–16) und Nenner (2, 4, 8) wählen. Je
 > Das Tempo bezieht sich immer auf Viertel (♩). Bei x/8-Takten klickt das Metronom auf jede Achtel und betont den Beginn jeder Gruppe (z. B. 2+2+3 bei 7/8).
 
 ### 2.3 Raster (Unterteilung)
+
+Haben alle Schläge eines Takts dasselbe Raster, zeigt die Bearbeitung nur **eine Auswahl für den ganzen Takt**. Der kleine Knopf **┆** daneben schaltet auf eine Auswahl je Schlag um, **▭** wieder zurück.
 
 Das Raster bestimmt, auf welche Positionen Noten gesetzt werden können.
 
@@ -128,6 +130,8 @@ Die Notation zeigt die Tuplet-Zahl (3, 5, 6) automatisch über der betreffenden 
 Lange Noten gehen immer bis zum nächsten Schlag derselben Stimme (Hände bzw. Füße), höchstens bis zum Taktende.
 
 ### 2.5 Instrument-Spuren
+
+Farben in den Spuren: **Blau** = Becken (Hi-Hat, Ride, Crash), **Schwarz** = Trommeln und Bassdrum, **Orange mit Strich** = Akzent, **nur Umrandung** = Ghost-Note.
 
 Unter dem Raster liegt für jedes Instrument eine eigene, große Zeile – genau unter den Zählzeiten (1 e + a …). In die **Snare-Zeile** tippen setzt immer eine Snare, eine Verwechslung ist ausgeschlossen. Das Ergebnis siehst du sofort oben im Notenbild.
 

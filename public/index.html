@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Schlagzeugnoten">
 <style>
-:root{--bg:#f4f2ed;--panel:#fff;--ink:#1d1d1f;--muted:#76767c;--line:#dcd8cf;--acc:#d9480f;--acc2:#1c6fd1;--cell:#eeebe4;--cell2:#e2ded5;--on:#1d1d1f;--onink:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#121214;--panel:#1d1d20;--ink:#ececef;--muted:#9a9aa1;--line:#323238;--cell:#28282d;--cell2:#323238;--on:#ececef;--onink:#141416;--acc:#ff7a3d;--acc2:#5ea8ff}}
+:root{--bg:#f4f2ed;--panel:#fff;--ink:#1d1d1f;--muted:#76767c;--line:#dcd8cf;--acc:#d9480f;--acc2:#1c6fd1;--cell:#eeebe4;--cell2:#e2ded5;--on:#1d1d1f;--onink:#fff;--cym:#2f6690}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--panel:#1d1d20;--ink:#ececef;--muted:#9a9aa1;--line:#323238;--cell:#28282d;--cell2:#323238;--on:#ececef;--onink:#141416;--acc:#ff7a3d;--acc2:#5ea8ff;--cym:#4f8fbf}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 header{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 4px}
@@ -107,7 +107,9 @@ label.fld{display:block;margin-top:10px}label.fld span{display:block;font-size:1
 .bsel{font-size:12px;padding:3px 1px;border-radius:7px;width:100%;min-width:0;text-align:center;background:var(--bg)}
 .cell.on{background:var(--on);color:var(--onink)}
 .cell.acc{background:var(--acc);color:#fff}
-.cell.gh{background:var(--muted);color:var(--panel);font-weight:500}
+.cell.gh{background:transparent;box-shadow:inset 0 0 0 2px var(--muted);color:var(--muted);font-weight:600}
+.cell.on.xh{background:var(--cym);color:#fff}.cell.gh.xh{box-shadow:inset 0 0 0 2px var(--cym);color:var(--cym)}
+.cell.acc::after{content:'';position:absolute;inset:auto 4px 3px 4px;height:2px;border-radius:2px;background:rgba(255,255,255,.55)}
 .cell sup{font-size:9px;line-height:1;margin-left:1px;align-self:flex-start;margin-top:3px}
 .cell.dyn{background:transparent;border:1px dashed var(--line);color:var(--muted);height:26px;font:italic 700 13px Georgia,'Times New Roman',serif}.cell.dyn.set{color:var(--ink,inherit);border-style:solid;border-color:var(--acc2)}
 .dyng{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dynb{font:italic 700 16px Georgia,'Times New Roman',serif;min-height:42px}
@@ -149,7 +151,7 @@ header{flex:none}
 .mnum{position:absolute;top:4px;font:700 12px system-ui,sans-serif;color:var(--muted);background:none;border:0;padding:2px 4px;cursor:pointer;border-radius:5px}.mnum.act{color:#fff;background:var(--acc)}
 .nsv{position:relative}.nsv svg{position:absolute;top:0}.nrep{position:absolute;top:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--muted)}
 .repblk{position:absolute;top:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:1;pointer-events:none}.repblk .big{font-size:30px;font-weight:800;line-height:1}.repblk .btn{pointer-events:auto}
-#zoomCtl{position:sticky;top:4px;float:right;z-index:3;display:flex;gap:2px;margin:2px 4px -34px 0;opacity:.55;transition:opacity .15s}#zoomCtl:hover{opacity:1}#zoomCtl .btn{padding:3px 8px;min-width:0;font-size:12px}
+#zoomCtl{display:flex;gap:2px;align-items:center;margin-right:6px}#zoomCtl .btn{padding:5px 9px;min-width:0;font-size:13px}#zoomCtl #zVal{min-width:58px}
 @media (max-width:700px){#zoomCtl{display:none}}
 @media (hover:hover){#ned .cell.lc[data-id]:hover{box-shadow:inset 0 0 0 2px var(--acc2)}
  body[data-tool=tap] #ned .cell.lc.emp:hover::after,body[data-tool=hit] #ned .cell.lc.emp:hover::after{content:'●';opacity:.3}
@@ -167,18 +169,26 @@ header{flex:none}
 .kc{fill:var(--acc2);fill-opacity:.10}
 .keys td{padding:3px 8px 3px 0;vertical-align:top}.keys kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;font:12px ui-monospace,Menlo,monospace;background:var(--bg)}
 @media (pointer:coarse){#bKeys{display:none}}
+.lbl{display:none}@media (min-width:1000px){.lbl{display:inline}}
+.pbt{position:absolute;top:2px;padding:2px 0!important;width:28px;font-size:12px!important;line-height:1.2}
+.repblk .muted{text-align:center;font-size:11px;line-height:1.25}.repblk .btn{font-size:11px;padding:3px 6px}.nrep{font-size:24px}
+@media (min-width:1200px){
+ header{padding-left:18px;padding-right:18px}#name{font-size:23px}header>.btn{padding:8px 14px;font-size:15px}
+ #tp{padding-top:10px}#tp .row{gap:8px}#tp .btn{padding:9px 14px;font-size:15px}#play{width:58px;height:58px;font-size:26px}#bpm{width:76px;font-size:24px}
+ .card{margin-left:14px;margin-right:14px}}
 </style>
 </head>
 <body>
 <header>
   <input id="name" aria-label="Songname">
+  <div id="zoomCtl"><button class="btn sm" id="zOut" title="Noten kleiner (Strg −)" aria-label="Noten kleiner">−</button><button class="btn sm" id="zVal" title="Automatische Größe (Strg 0)">Auto</button><button class="btn sm" id="zIn" title="Noten größer (Strg +)" aria-label="Noten größer">+</button></div>
   <span id="syncDot" class="sync local" role="button" tabindex="0" aria-label="Speicherstatus"></span>
   <button class="btn" id="bPdf">⇩ Export</button>
   <button class="btn" id="bSongs">📁 Songs</button>
   <button class="btn" id="bSet" aria-label="Üben und Einstellungen" title="Üben & Einstellungen">⚙</button>
 </header>
 
-<main id="scoreCard" class="card"><div id="zoomCtl"><button class="btn sm" id="zOut" title="Noten kleiner (Strg −)" aria-label="Noten kleiner">−</button><button class="btn sm" id="zVal" title="Automatische Größe (Strg 0)">Auto</button><button class="btn sm" id="zIn" title="Noten größer (Strg +)" aria-label="Noten größer">+</button></div>
+<main id="scoreCard" class="card">
   <div id="score"></div>
 </main>
 
@@ -192,10 +202,10 @@ header{flex:none}
     <button class="btn" id="bAddQ" title="Leeren Takt dahinter einfügen" aria-label="Takt einfügen">＋</button>
     <span class="muted" id="rangeInfo"></span>
     <span class="sp"></span>
-    <button class="btn" id="bKeys" title="Tastatur-Kürzel" aria-label="Tastatur-Kürzel">⌨</button>
-    <button class="btn" id="bUndo" title="Rückgängig" aria-label="Rückgängig">↶</button>
-    <button class="btn" id="bRedo" title="Wiederherstellen" aria-label="Wiederherstellen">↷</button>
-    <button class="btn" id="bFold" title="Bearbeitung ein-/ausklappen" aria-label="Bearbeitung einklappen">▾</button>
+    <button class="btn" id="bKeys" title="Tastatur-Kürzel" aria-label="Tastatur-Kürzel">⌨<span class="lbl"> Tasten</span></button>
+    <button class="btn" id="bUndo" title="Rückgängig (Strg Z)" aria-label="Rückgängig">↶<span class="lbl"> Zurück</span></button>
+    <button class="btn" id="bRedo" title="Wiederherstellen (Strg Y)" aria-label="Wiederherstellen">↷<span class="lbl"> Vor</span></button>
+    <button class="btn" id="bFold" title="Bearbeitung ein-/ausklappen" aria-label="Bearbeitung einklappen"><span class="fic">▾</span><span class="lbl"> Einklappen</span></button>
   </div>
   <div class="row edtools"><div class="tools" id="tools"></div><button class="btn" id="bStick" title="Handsatz automatisch">✋</button></div>
   <div id="ned"></div>
@@ -574,7 +584,13 @@ const ZSTEPS=[0.6,0.75,0.9,1,1.15,1.3,1.5,1.75,2,2.5];
 function scoreZoom(){const w=$('#score').clientWidth||800;return opt.zoom||Math.max(1,Math.min(1.35,w/1400));}
 function renderNotation(){const wrap=$('#score');const z=scoreZoom();const r=notationRows(Math.max(280,(wrap.clientWidth||800)/z),false);layout=r.layout;
  wrap.innerHTML=r.svgs.map(sv=>z===1?sv:sv.replace(/^<svg width="([\d.]+)" height="([\d.]+)"/,(_,w,h)=>`<svg width="${(w*z).toFixed(1)}" height="${(h*z).toFixed(1)}"`)).join('');
- const zv=$('#zVal');if(zv)zv.textContent=opt.zoom?Math.round(opt.zoom*100)+' %':'Auto';}
+ trimRows(z);const zv=$('#zVal');if(zv)zv.textContent=opt.zoom?Math.round(opt.zoom*100)+' %':'Auto';}
+/* Jede Zeile nur so hoch wie ihr Inhalt – Zeilen ohne Bassdrum o. Ä. werden flacher */
+function trimRows(z){$('#score').querySelectorAll(':scope>svg').forEach(sv=>{try{const vb=sv.viewBox.baseVal;if(!vb||!vb.width)return;const outer=sv.firstElementChild;const inner=outer&&outer.querySelector(':scope>g[pointer-events="none"]');if(!inner)return;
+  const m=/translate\(\s*[-\d.]+\s*,\s*([-\d.]+)/.exec(outer.getAttribute('transform')||'');const ty=m?+m[1]:0;const bb=inner.getBBox();if(!bb.height)return;
+  const y0=Math.max(0,Math.floor(bb.y+ty-10)),y1=Math.min(vb.height,Math.ceil(bb.y+bb.height+ty+10));if(y1-y0<40||y1-y0>=vb.height-2)return;
+  sv.setAttribute('viewBox',`0 ${y0} ${vb.width} ${y1-y0}`);sv.setAttribute('height',((y1-y0)*z).toFixed(1));
+  outer.querySelectorAll(':scope>rect.mbg').forEach(r=>{r.setAttribute('y',y0-ty+2);r.setAttribute('height',y1-y0-4);});}catch(e){}});}
 function setZoom(d){const cur=scoreZoom();let z;if(d===0)z=0;else{const i=ZSTEPS.findIndex(v=>v>=cur-0.01);const k=d>0?(ZSTEPS[i]>cur+0.01?i:i+1):(ZSTEPS[i]<cur-0.01?i:i-1);z=ZSTEPS[Math.max(0,Math.min(ZSTEPS.length-1,k))];}
  opt.zoom=z;persist();renderNotation();toast('Notengröße: '+(z?Math.round(z*100)+' %':'automatisch'));}
 function simileSvg(cx,n){const c='currentColor';const one=(x)=>`<polygon points="${x-9},${yP(2)+1} ${x-4},${yP(2)+1} ${x+9},${yP(6)-1} ${x+4},${yP(6)-1}" fill="${c}"/>`;
@@ -701,7 +717,7 @@ function nedPages(m,L,Zf,avail){
  return last;}
 /* Mehrere Takte nebeneinander (breite Bildschirme) */
 function nedMulti(avail){const ms=song.measures,L=ms.length;if(opt.multi===false||L<2||avail<680)return null;
- const need=j=>repOff(ms[j])?260:nsteps(ms[j])*30+110;
+ const need=j=>repOff(ms[j])?120:nsteps(ms[j])*30+110;
  const fit=s0=>{let w=0,c=0;for(let j=s0;j<L&&c<4;j++){const n=need(j);if(c&&w+n>avail)break;w+=n;c++;}return c;};
  let s0=Math.max(0,Math.min(NE.ms0==null?sel:NE.ms0,L-1));
  if(sel<s0){s0=sel;while(s0>0&&fit(s0-1)>sel-(s0-1))s0--;}
@@ -730,7 +746,7 @@ function renderNoteEditor(){
   blocks.push({mi:sel,m,inf,L,row,X0,off:0,w:W,vis:i=>!w||(i>=w.a&&i<w.e),beat:b=>!w||(b>=w.b0&&b<w.b1)});
   NE.Z=Z;NE.L=L;NE.rw=row.w;NE.X0=X0;
  }else{
-  const need=list.map(j=>repOff(ms[j])?260:nsteps(ms[j])*30+110),tot=need.reduce((a,b)=>a+b,0);
+  const need=list.map(j=>repOff(ms[j])?120:nsteps(ms[j])*30+110),tot=need.reduce((a,b)=>a+b,0);
   const rr=list.map((j,k)=>repOff(ms[j])?null:notationRows(avail*need[k]/tot/1.15,'edit',[ms[j]]));
   const rw=list.map((j,k)=>rr[k]?rr[k].svgs[0].w:avail*need[k]/tot/1.15);
   Z=Math.min(1.4,avail/rw.reduce((a,b)=>a+b,0));let off=0;
@@ -739,7 +755,7 @@ function renderNoteEditor(){
   W=Math.ceil(off);NE.Z=Z;NE.L=null;CUR.i=Math.max(0,Math.min(CUR.i,getInfo(m).length-1));
  }
  const bx=(B,x)=>LW+B.off+(x-B.X0)*Z;
- blocks.forEach(B=>{if(B.rep){const n=B.inf.length,lead=34,cwid=Math.max(10,(B.w-lead-6)/n);B.cx=i=>LW+B.off+lead+i*cwid;B.cw=()=>cwid-2;}
+ blocks.forEach(B=>{if(B.rep){const nb=B.m.subs.length,bw=(B.w-8)/nb;B.cx=i=>LW+B.off+4+B.inf[i].b*bw;B.cw=()=>bw-2;}
   else{B.cx=i=>bx(B,B.L.xs[i]-4);B.cw=i=>Math.max(14,B.L.ws[i]*Z-2);}});
  const K=i=>`${i}`;const mk_=(B,i)=>`data-mi="${B.mi}" data-c="${B.mi}:${i}" data-k="${B.mi}:${i}"`;
  const split=blocks.some(B=>!B.rep&&B.m.subs.some(Array.isArray));
@@ -747,9 +763,14 @@ function renderNoteEditor(){
  let bh='';
  blocks.forEach(B=>{
   if(list)bh+=`<button class="mnum${B.mi===sel?' act':''}" data-msel="${B.mi}" style="left:${LW+B.off+2}px">${B.mi+1}</button>`;
-  if(B.rep)return;const mm=B.m,KD=dk(mm.den),L=B.L;
+  if(B.rep)return;const mm=B.m,KD=dk(mm.den),L=B.L;NE.pb=NE.pb||new Set();
+  const uni=mm.subs.length>1&&mm.subs.every(k=>!Array.isArray(k)&&k===mm.subs[0])&&!NE.pb.has(B.mi);
+  {const vb=mm.subs.map((k,b)=>b).filter(b=>B.beat(b));const b0=vb[0],b1=vb[vb.length-1];const x0=bx(B,L.bx+L.off[b0]*L.f),x1=bx(B,L.bx+(L.off[b1]+L.bw[b1])*L.f);
+   if(uni){bh+=beatSelHtml(mm,KD,0,`left:${x0+1}px;width:${Math.max(60,x1-x0-34)}px;top:2px`,'',undefined,B.mi).replace('data-b="0"','data-b="*" title="Raster für den ganzen Takt"');
+    bh+=`<button class="btn sm pbt" data-pb="${B.mi}" style="left:${x1-30}px" title="Raster je Schlag einstellen" aria-label="Raster je Schlag einstellen">┆</button>`;return;}
+   if(mm.subs.length>1&&NE.pb.has(B.mi)&&mm.subs.every(k=>!Array.isArray(k)&&k===mm.subs[0]))bh+=`<button class="btn sm pbt" data-pb="${B.mi}" style="left:${x1-30}px;top:${mm.subs.some(Array.isArray)?30:2}px" title="Ein Raster für den ganzen Takt" aria-label="Ein Raster für den ganzen Takt">▭</button>`;}
   mm.subs.forEach((k,b)=>{if(!B.beat(b))return;const x=bx(B,L.bx+L.off[b]*L.f),ww=L.bw[b]*L.f*Z;
-   bh+=beatSelHtml(mm,KD,b,`left:${x+1}px;width:${ww-3}px;top:2px`,'',undefined,B.mi);
+   const pbw=NE.pb.has(B.mi)&&b===mm.subs.length-1&&mm.subs.every(k=>!Array.isArray(k)&&k===mm.subs[0])?32:0;bh+=beatSelHtml(mm,KD,b,`left:${x+1}px;width:${ww-3-pbw}px;top:2px`,'',undefined,B.mi);
    if(Array.isArray(k))k.forEach((q,p)=>{const pw=ww/k.length;bh+=beatSelHtml(mm,KD,b,`left:${x+1+p*pw}px;width:${pw-3}px;top:30px`,'',p,B.mi);});});});
  if(NE.win)bh+=`<div class="pgnav"><button class="btn sm" data-pg="-1" aria-label="Vorheriger Teil">‹</button><span>${NE.win.pg+1}/${NE.win.n}</span><button class="btn sm" data-pg="1" aria-label="Nächster Teil">›</button></div>`;
  let h=`<div class="nin${NE.win?' win':''}${list?' multi':''}" style="width:${LW+W+4}px"><div id="nedBeats" style="height:${split?58:30}px">${bh}</div>`;
@@ -764,12 +785,12 @@ function renderNoteEditor(){
  h+=`<div class="cnts">`+cells((B,q,i)=>B.rep?'':`<span class="cn${q.j===0?' b':''}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${countLabel(B.m,q)}</span>`)+`</div>`;
  const lanes=laneList(list);
  lanes.forEach(x=>{h+=`<div class="lane"><span class="llab">${x.name}</span>`+cells((B,q,i)=>{if(B.rep)return '';const sv=B.m.notes[x.id][i];return `<div class="cell lc${q.b%2?' alt':''}${cellCls(x,sv)}${sv?'':' emp'}${x.head==='x'?' xh':''}" data-id="${x.id}" data-i="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${cellHtml(x,sv,B.m.orn[x.id][i],fxOf(B.m,x.id,i))}</div>`;})+`</div>`;});
- if(list)blocks.forEach(B=>{if(!B.rep)return;const pr=repPair(B.mi),src=pr.map(j=>srcIndex(ms,j)+1);h+=`<div class="repblk" style="left:${LW+B.off}px;width:${B.w}px;height:${lanes.length*38}px"><div class="big">%${pr.length===2?'²':''}</div><div class="muted">wie Takt ${src.join('–')}</div><button class="btn sm" data-repout="${B.mi}">Ausschreiben</button></div>`;});
+ if(list)blocks.forEach(B=>{if(!B.rep)return;const pr=repPair(B.mi),src=pr.map(j=>srcIndex(ms,j)+1);h+=`<div class="repblk" style="left:${LW+B.off}px;width:${B.w}px;height:${lanes.length*38}px">${showN?'':`<div class="big">%${pr.length===2?'²':''}</div>`}<div class="muted">wie Takt<br>${src.join('–')}</div><button class="btn sm" data-repout="${B.mi}" title="Faulenzer durch die echten Noten ersetzen">Ausschreiben</button></div>`;});
  const near=blocks.flatMap(B=>[B.mi-1,B.mi,B.mi+1]).map(j=>ms[j]).filter(Boolean),roomy=innerHeight>=900;
  const showSt=opt.stLane==='on'||(opt.stLane!=='off'&&(roomy||near.some(x=>x.stick&&x.stick.some(Boolean))));
  const showDy=opt.dyLane==='on'||(opt.dyLane!=='off'&&(roomy||near.some(x=>x.dyn&&x.dyn.length)));NE.showSt=showSt;NE.showDy=showDy;
  if(showSt)h+=`<div class="lane"><span class="llab">Sticking</span>`+cells((B,q,i)=>B.rep?'':`<div class="cell lc stk" data-stk="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${['','R','L'][B.m.stick[i]]}</div>`)+`</div>`;
- if(showDy)h+=`<div class="lane"><span class="llab">Dynamik</span>`+cells((B,q,i)=>{const v=dynAt(B.m,i);return `<div class="cell lc dyn${v?' set':''}" data-dyn="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${esc(dynLab(v))}</div>`;})+`</div>`;
+ if(showDy)h+=`<div class="lane"><span class="llab">Dynamik</span>`+cells((B,q,i)=>{if(B.rep&&q.j)return '';const v=dynAt(B.m,i);return `<div class="cell lc dyn${v?' set':''}" data-dyn="${i}" ${mk_(B,i)} style="left:${B.cx(i)}px;width:${B.cw(i)}px">${esc(dynLab(v))}</div>`;})+`</div>`;
  h+=`</div>`;
  h+=`<div class="lane lmore"><button class="btn sm" id="bCopyPrev" ${sel?'':'disabled'}>⧉ Takt wie vorher</button><button class="btn sm" id="bView">⋯ Ansicht</button></div></div>`;
  box.innerHTML=h;curCol='';
@@ -872,6 +893,7 @@ function drawCursor(){if(NE.win&&(CUR.i<NE.win.a||CUR.i>=NE.win.e)){renderNoteEd
  const c=document.querySelector(`#ned .cn[data-k="${sel}:${CUR.i}"]`);if(c){const box=$('#ned'),cr=c.getBoundingClientRect(),br=box.getBoundingClientRect();if(cr.left<br.left+60||cr.right>br.right-10)box.scrollLeft+=cr.left-br.left-box.clientWidth/2;}}
 function setCursor(i){CUR.i=i;drawCursor();}
 $('#ned').addEventListener('click',e=>{if(NE.supp&&Date.now()-NE.supp<700){NE.supp=0;return;}if(e.target.closest('[data-pg]'))return;
+ const pbb=e.target.closest('[data-pb]');if(pbb){const mi=+pbb.dataset.pb;NE.pb=NE.pb||new Set();if(NE.pb.has(mi))NE.pb.delete(mi);else NE.pb.add(mi);renderNoteEditor();return;}
  const ro=e.target.closest('[data-repout]');if(ro){const mi=+ro.dataset.repout;selectMeasure(mi);repWriteOut(repPair(mi));return;}
  const ms_=e.target.closest('[data-msel]');if(ms_&&!e.target.closest('.cell')){const mi=+ms_.dataset.msel;if(mi!==sel){CUR.i=0;selectMeasure(mi);}return;}
  const me=e.target.closest('[data-mi]');if(me&&+me.dataset.mi!==sel){const ti=e.target.closest('[data-i],[data-stk],[data-dyn]');const keep=ti?(ti.dataset.i??ti.dataset.stk??ti.dataset.dyn):0;CUR.i=+keep;selectMeasure(+me.dataset.mi);}
@@ -922,8 +944,9 @@ function applyTool(m,id,i){const x=IMAP[id],a=m.notes[id],o=m.orn[id];const L=l=
   case 'flam':case 'drag':case 'buzz':{if(!(x.orn||x.grace))return no(tool==='buzz'?'Wirbel gibt es bei Snare, Toms und Becken':'Vorschläge gibt es bei Snare, Toms, Hi-Hat, Ride und Crash');const v={flam:1,drag:2,buzz:3}[tool];if(a[i]&&o[i]===v)o[i]=0;else{o[i]=v;if(!a[i])a[i]=1;}break;}
   case 'erase':if(!a[i])return false;a[i]=0;o[i]=0;break;}
  if(!a[i]){o[i]=0;if(m.fx&&m.fx[id])m.fx[id][i]=0;}return true;}
-function gridChange(e){const s=e.target.closest('.bsel');if(!s)return;if(s.dataset.mi!=null&&+s.dataset.mi!==sel){sel=+s.dataset.mi;}const m=song.measures[sel];const subs=m.subs.map(x=>Array.isArray(x)?x.slice():x);const b=+s.dataset.b;
- if(s.classList.contains('psel'))subs[b][+s.dataset.p]=+s.value;
+function gridChange(e){const s=e.target.closest('.bsel');if(!s)return;if(s.dataset.mi!=null&&+s.dataset.mi!==sel){sel=+s.dataset.mi;}const m=song.measures[sel];let subs=m.subs.map(x=>Array.isArray(x)?x.slice():x);const b=+s.dataset.b;
+ if(s.dataset.b==='*'){const v=s.value;subs=subs.map(()=>v==='h'?(m.den===8?[1,2]:[1,3]):v==='t'?[1,2,1]:+v);}
+ else if(s.classList.contains('psel'))subs[b][+s.dataset.p]=+s.value;
  else if(s.value==='h')subs[b]=m.den===8?[1,2]:[1,3];
  else if(s.value==='t')subs[b]=[1,2,1];
  else subs[b]=+s.value;
@@ -961,7 +984,7 @@ $('#bRedo').onclick=doRedo;
 $('#zOut').onclick=()=>setZoom(-1);$('#zIn').onclick=()=>setZoom(1);$('#zVal').onclick=()=>setZoom(0);
 $('#scoreCard').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setZoom(e.deltaY<0?1:-1);},{passive:false});
 $('#score').addEventListener('click',e=>{if(!e.shiftKey)return;const r=e.target.closest('.mbg');if(!r)return;e.stopImmediatePropagation();rangeTo(+r.dataset.mi);},true);
-$('#bFold').onclick=()=>{const f=$('#edPanel').classList.toggle('folded');$('#bFold').textContent=f?'▴':'▾';};
+$('#bFold').onclick=()=>{const f=$('#edPanel').classList.toggle('folded');$('#bFold').innerHTML=`<span class="fic">${f?'▴':'▾'}</span><span class="lbl"> ${f?'Ausklappen':'Einklappen'}</span>`;};
 $('#bPrev').onclick=()=>selectMeasure(sel-1);
 $('#bNext').onclick=()=>selectMeasure(sel+1);
 $('#bUndo').onclick=doUndo;
