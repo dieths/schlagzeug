@@ -122,7 +122,7 @@ Die Notation zeigt die Tuplet-Zahl (3, 5, 6) automatisch über der betreffenden 
 
 - **Crash ausklingen lassen:** Crash auf die Eins setzen, Werkzeug **Lang** antippen und auf die Note tippen. Steht im Takt sonst nichts in der oberen Stimme, wird daraus eine ganze Note.
 - **Halbe Noten:** Schläge auf 1 und 3 setzen, beide mit **Lang** markieren.
-- **Wirbel über mehrere Takte:** Wirbel auf die Eins, mit **Lang** zur ganzen Note machen, mit **Haltebogen** an den Schlag im nächsten Takt binden. Der Wirbel klingt durch, der gebundene Schlag wird nicht neu angeschlagen.
+- **Wirbel über mehrere Takte:** Wirbel auf die Eins, mit **Lang** zur ganzen Note machen, mit **Haltebogen** an den Schlag im nächsten Takt binden. Der Wirbel läuft über den Bogen automatisch weiter, auch wenn die gebundene Note nicht selbst als Wirbel markiert ist; sie wird nicht neu angeschlagen. Ist die gebundene Note **Lang**, hält der Wirbel bis zur nächsten Note bzw. zum Taktende an.
 - **Beckenwirbel über eine halbe oder ganze Note:** Crash (oder Ride) auf den Schlag setzen, Werkzeug **z Wirbel**, dann **Lang**. Steht danach nichts mehr in der oberen Stimme, wird es eine ganze Note mit Wirbelstrichen; mit einem weiteren Schlag auf der 3 eine halbe. Zusammen mit einer Crescendo-Gabel ergibt das den typischen anschwellenden Beckenwirbel (siehe 2.8).
 
 Lange Noten gehen immer bis zum nächsten Schlag derselben Stimme (Hände bzw. Füße), höchstens bis zum Taktende.
@@ -234,7 +234,7 @@ In der Spur **Dynamik** an die gewünschte Zählzeit tippen (oder Taste V). Zur 
 
 **Beispiel – anschwellender Beckenwirbel über zwei Takte:**
 1. Takt 1: Crash auf die Eins, dann **z Wirbel**, **Lang** und **Haltebogen**. Dynamik `pp` auf die 1, `<` auf die 2.
-2. Takt 2: Crash auf die Eins, ebenfalls **z Wirbel** und **Lang** (damit der Wirbel nach dem Bogen weiterklingt).
+2. Takt 2: Crash auf die Eins mit **Lang**. Der Wirbel läuft über den Bogen von selbst weiter.
 3. Takt 3: Dynamik `ff` auf die 1 – dort endet die Gabel. Ohne dritten Takt stattdessen `| Ende` auf die 4 von Takt 2.
 
 Die Dynamik wirkt beim Abspielen (leisere/lautere Aufnahmen, auch innerhalb eines Wirbels), im PDF unter den Noten, im MIDI-Export als Anschlagstärke und im MusicXML-Export. Auch auf Faulenzer-Takten lässt sich Dynamik setzen. Ohne Dynamik-Zeichen klingt alles wie bisher (mf).
@@ -350,16 +350,19 @@ Während der Wiedergabe läuft eine Markierung durch die Noten. Die Statuszeile 
 |---|---|
 | **Abspielen** | *Ganzer Song* (mit Wiederholungen), *Ab ausgewähltem Takt*, *Nur aktueller Takt* oder *Takt-Bereich* von–bis |
 | **Endlos wiederholen** | Schleife statt Stopp am Ende |
+| **Instrumente stummschalten** | Einzelne Instrumente beim Abspielen ausblenden (z. B. Snare aus und selbst spielen). Die Noten bleiben sichtbar. Der Knopf **Drums** zeigt dann z. B. „Drums −2“. |
 | **1 Takt einzählen** | Metronom zählt einen Takt vor |
 | **Editor läuft mit** | Der Editor springt zum gerade gespielten Takt |
 | **Swing** | Off-Beats Richtung Triole verschieben (0–100 %, auf 8tel oder 16tel). Die Noten bleiben gerade notiert. |
-| **Tempo-Trainer** | Erhöht das Tempo um x BPM alle n Durchläufe bis zum Zielwert |
+| **Tempo-Trainer** | Erhöht das Tempo um x BPM alle n Durchläufe bis zum Zielwert. **Start bei … %** beginnt langsamer, z. B. bei 70 % des Songtempos. Nach dem Stoppen steht der Song wieder auf seinem eigentlichen Tempo. |
 | **Lautstärke** | Drums und Metronom getrennt |
 | **Klang** | *Echtes Drumset* (Aufnahmen) oder *Synthesizer*; **Raumklang** regelbar |
 
 **Übungsideen**
 
-- **Langsam steigern:** Takt-Bereich wählen, Endlos an, Tempo-Trainer z. B. +5 BPM alle 2 Durchläufe bis 120.
+- **Schwierige Stelle in Schleife:** Die Takte markieren (⚙ Takt → Bereich, am PC ⇧ + Klick im Notenbild). Der Knopf **▶ ab hier** heißt dann **▶ Takte x–y**, und auch der große ▶ spielt genau diese Takte – mit „Endlos wiederholen“ als Schleife.
+- **Langsam steigern:** Takte markieren, Endlos an, Tempo-Trainer z. B. Start bei 70 %, +5 BPM alle 2 Durchläufe bis zum Zieltempo.
+- **Eigene Stimme mitspielen:** Unter „Instrumente stummschalten“ z. B. Snare und Toms ausschalten und selbst dazu spielen.
 - **Selbst spielen:** **Drums** aus – nur das Metronom läuft, du spielst die Noten.
 - **Shuffle-Gefühl:** Groove gerade notieren und Swing auf 60–100 % stellen.
 
@@ -422,6 +425,8 @@ Ordner kommen mit ihrem gesamten Inhalt in den Papierkorb und werden auch komple
 Über **⇩ Export**.
 
 ### 7.1 PDF-Notenblatt
+
+Das PDF enthält die Noten als Vektorgrafik: Es bleibt in jeder Vergrößerung und im Druck scharf und ist nur wenige Kilobyte groß. Texte erscheinen in den Standardschriften Times und Helvetica. Enthält ein Titel oder Hinweis Zeichen außerhalb des westeuropäischen Alphabets (z. B. Kyrillisch oder Emojis), erzeugt die App stattdessen automatisch ein Bild-PDF.
 
 **Angaben** (werden mit dem Song gespeichert)
 
